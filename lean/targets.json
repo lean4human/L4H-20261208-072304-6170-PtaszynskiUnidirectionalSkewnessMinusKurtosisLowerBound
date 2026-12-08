@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-072304-6170-PtaszynskiUnidirectionalSkewnessMinusKurtosisLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 2$ be the size of a finite unidirectional cycle with strictly positive forward rates $k=(k_1,\\ldots,k_N)$. In the notation of the paper, $S$ is the ratio of the third to the first scaled winding-current cumulant and $K$ is the ratio of the fourth to the second. Define them from the reciprocal rate sums by\n\n$$\nR_j(k)=\\sum_{i=1}^{N} k_i^{-j},\\qquad\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3},\\qquad\nK(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}+\\frac{6R_4(k)}{R_1(k)^2R_2(k)}.\n$$\n\nShow that every such rate vector satisfies\n\n$$\nC=\\frac{3(107-51\\sqrt{17})}{2048},\\qquad C\\le S(k)-K(k).\n$$\n\nShow also that $C$ is the infimum of all values $S(k)-K(k)$ realized by these vectors across all finite cycle sizes. Equivalently, for every $\\varepsilon>0$, some such finite cycle and rate vector satisfy $C\\le S(k)-K(k)<C+\\varepsilon$.",
+          "title": "Ptaszyński’s sharp lower bound on skewness minus kurtosis in a unidirectional cycle",
+          "value": "The infimum determines the best universal lower bound relating two scaled winding-current cumulant ratios across all finite unidirectional cycles in the rate model."
+        },
+        "zh": {
+          "statement": "设单向循环的有限大小为 $N\\ge 2$，顺向速率向量为 $k=(k_1,\\ldots,k_N)$，每个速率均严格为正。沿用原文记号，$S$ 是绕行电流的三阶与一阶标度累积量之比，$K$ 是四阶与二阶标度累积量之比。由倒数速率幂和定义\n\n$$\nR_j(k)=\\sum_{i=1}^{N} k_i^{-j},\\qquad\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3},\\qquad\nK(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}+\\frac{6R_4(k)}{R_1(k)^2R_2(k)}.\n$$\n\n证明每个这样的速率向量都满足\n\n$$\nC=\\frac{3(107-51\\sqrt{17})}{2048},\\qquad C\\le S(k)-K(k).\n$$\n\n再证明 $C$ 是所有有限循环大小及其正速率向量所实现的差值 $S(k)-K(k)$ 的下确界。等价地，对任意 $\\varepsilon>0$，都存在这样的有限循环及速率向量，使 $C\\le S(k)-K(k)<C+\\varepsilon$。",
+          "title": "Ptaszyński 单向循环偏度减峰度的尖锐下界",
+          "value": "该下确界确定了速率模型中两个绕行电流标度累积量比值之差在所有有限单向循环上的最优统一下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Krzysztof Ptaszyński"
+        ],
+        "locator": "arXiv:2204.08421v4, § III E 1, p. 8, Eq. (78), lower branch, and Fig. 6. See Eqs. (3)–(4) and Appendix Eqs. (A.1)–(A.14) for the cumulant ratios and the exceptional-rate family.",
+        "path": "README.md",
+        "prior_credit": "Krzysztof Ptaszyński derived the exact endpoint and its asymptotic parameter within the one-exceptional-rate family. The inference that this topology yields the extrema is numerically conjectured in the paper. The pinned TrureTuring result proves the full lower-bound and greatest-lower-bound claim for arbitrary strictly positive finite rate vectors, with an explicit sequence of such vectors of increasing size.",
+        "revision": "2696b237021d9639647c309f1d375ffbe32c984e",
+        "sha256": "943ddb4dc275369c4af6aaf3b13c322ef3ec0f692f6f7e60ddc1dd5193e7ec10"
+      },
+      "state": "preparing",
+      "target_digest": "29f35c6d8ca9d5720c27af12adebc0c1605dd7ed5e4db8d59c895c7975053011"
+    }
+  }
 }
