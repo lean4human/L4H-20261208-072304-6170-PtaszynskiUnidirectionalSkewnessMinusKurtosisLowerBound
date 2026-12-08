@@ -24,6 +24,30 @@
           "value": "该下确界确定了速率模型中两个绕行电流标度累积量比值之差在所有有限单向循环上的最优统一下界。"
         }
       },
+      "review": {
+        "boundary_cases": "N=2 is the two-stage inverse-rate model with a marked winding crossing. The domain begins at two and requires strictly positive rates. The endpoint is a global infimum across unbounded finite sizes. Attainment at a finite size is outside the assertion.",
+        "correspondence": {
+          "conclusion": "Equation (78), lower branch, and Fig. 6 give the orientation S−K and the exact endpoint C = 3(107−51√17)/2048. The target requires C ≤ S(k)−K(k) and the greatest lower bound over all realized differences.",
+          "correspondence": "The frozen manuscript and the published bilingual text agree with the target expressions, domain, inequality and realized-set infimum. Equivalence to the fixed upstream claim was checked by Lean rfl.",
+          "definitions": "Eqs. (3)–(4) define C₃/C₁ and C₄/C₂. Appendix Eqs. (A.1)–(A.10) give the frozen expressions by substituting waiting-time cumulants R₁, R₂, 2R₃, 6R₄ and taking the two ratios.",
+          "hypotheses": "All natural sizes N ≥ 2 and every real vector indexed by Fin N with strictly positive entries. Repeated entries retain their multiplicity.",
+          "reviewer": "site-review-bZCLrcJVAU4vn5KNIRmtUXQRBsZYj7rkgc4PjLANSr4",
+          "scope": "This registration covers the exact lower endpoint of the winding-current S−K in the finite unidirectional inverse-rate model. The opposite endpoint, the fixed-size optimizer and the extension to bidirectional networks are separate assertions.",
+          "source_statement": "arXiv:2204.08421v4 § III E 1 p. 8, Eq. (78), lower branch, and Fig. 6. Eqs. (3)–(4), (75) and Appendix (A.1)–(A.16) identify the model, ratios and asymptotic behavior."
+        },
+        "dependencies": "The target uses Mathlib real square roots, finite sums and IsGLB. The adapter imports the pinned TrureTuring result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. Independent Lean 4.35.0 compilation established definitional equality and the axioms propext, Classical.choice and Quot.sound.",
+        "domains": "All natural sizes N ≥ 2 and every real vector indexed by Fin N with strictly positive entries. Repeated entries retain their multiplicity.",
+        "evidence": {
+          "audit_sha256": "f2c2b3ab20d82e8805d60b66d765aec81db631430bdeb6a24d3945abcf809a45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22462c8c773f50724b12124f591ffbde5e195b10bf1a401aaad7fc3a7cbb1fe4"
+        },
+        "nonvacuity": "The N=2 vector of two unit rates is admissible. With α=(9−√17)/16 and N=m+2, the positive vectors with exceptional rate 1/α and m+1 rates (m+1)/(1−α) give actual differences tending to C.",
+        "preparer": "site-publication-2696b237021d9639647c309f1d375ffbe32c984e",
+        "reviewer": "site-review-bZCLrcJVAU4vn5KNIRmtUXQRBsZYj7rkgc4PjLANSr4",
+        "source_sha256": "943ddb4dc275369c4af6aaf3b13c322ef3ec0f692f6f7e60ddc1dd5193e7ec10",
+        "target_digest": "29f35c6d8ca9d5720c27af12adebc0c1605dd7ed5e4db8d59c895c7975053011"
+      },
       "source": {
         "authors": [
           "Krzysztof Ptaszyński"
@@ -34,7 +58,7 @@
         "revision": "2696b237021d9639647c309f1d375ffbe32c984e",
         "sha256": "943ddb4dc275369c4af6aaf3b13c322ef3ec0f692f6f7e60ddc1dd5193e7ec10"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "29f35c6d8ca9d5720c27af12adebc0c1605dd7ed5e4db8d59c895c7975053011"
     }
   }
