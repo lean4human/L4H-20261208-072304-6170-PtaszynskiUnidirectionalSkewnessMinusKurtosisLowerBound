@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=2 is the two-stage inverse-rate model with a marked winding crossing. The domain begins at two and requires strictly positive rates. The endpoint is a global infimum across unbounded finite sizes. Attainment at a finite size is outside the assertion.",
+      "clause": "positive-forward-rates",
+      "conclusion": "The universal domain includes all admissible finite vectors.",
+      "definitions": "Fin N indexes the N forward stages of Eq. (75) and (A.6).",
+      "dependencies": "The target uses Mathlib real square roots, finite sums and IsGLB. The adapter imports the pinned TrureTuring result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. Independent Lean 4.35.0 compilation established definitional equality and the axioms propext, Classical.choice and Quot.sound.",
+      "hypotheses": "Every forward rate is strictly positive.",
+      "nonvacuity": "The N=2 vector of two unit rates is admissible. With α=(9−√17)/16 and N=m+2, the positive vectors with exceptional rate 1/α and m+1 rates (m+1)/(1−α) give actual differences tending to C.",
+      "quantifiers": "All natural sizes N ≥ 2 and every real vector indexed by Fin N with strictly positive entries. Repeated entries retain their multiplicity.",
+      "scope_and_credit": "This registration covers the exact lower endpoint of the winding-current S−K in the finite unidirectional inverse-rate model. The opposite endpoint, the fixed-size optimizer and the extension to bidirectional networks are separate assertions. Krzysztof Ptaszyński (2022) computed the asymptotic endpoint within the one-exceptional-rate family and stated the numerical extremal-topology conjecture. The fixed TrureTuring result proves the two clauses for all finite positive vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=2 is the two-stage inverse-rate model with a marked winding crossing. The domain begins at two and requires strictly positive rates. The endpoint is a global infimum across unbounded finite sizes. Attainment at a finite size is outside the assertion.",
+      "clause": "inverse-rate-sums",
+      "conclusion": "The Lean sum agrees with the reciprocal-rate sum and preserves multiplicity.",
+      "definitions": "For j=1,2,3,4, (A.7)–(A.10) yield R₁,R₂,2R₃,6R₄ as the waiting-time cumulants.",
+      "dependencies": "The target uses Mathlib real square roots, finite sums and IsGLB. The adapter imports the pinned TrureTuring result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. Independent Lean 4.35.0 compilation established definitional equality and the axioms propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The domain provides at least two positive inverse rates, so R₁ and R₂ are strictly positive.",
+      "nonvacuity": "The N=2 vector of two unit rates is admissible. With α=(9−√17)/16 and N=m+2, the positive vectors with exceptional rate 1/α and m+1 rates (m+1)/(1−α) give actual differences tending to C.",
+      "quantifiers": "The sum ranges over all indices of one k.",
+      "scope_and_credit": "This registration covers the exact lower endpoint of the winding-current S−K in the finite unidirectional inverse-rate model. The opposite endpoint, the fixed-size optimizer and the extension to bidirectional networks are separate assertions. Krzysztof Ptaszyński (2022) computed the asymptotic endpoint within the one-exceptional-rate family and stated the numerical extremal-topology conjecture. The fixed TrureTuring result proves the two clauses for all finite positive vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=2 is the two-stage inverse-rate model with a marked winding crossing. The domain begins at two and requires strictly positive rates. The endpoint is a global infimum across unbounded finite sizes. Attainment at a finite size is outside the assertion.",
+      "clause": "scaled-winding-current-skewness",
+      "conclusion": "The Lean expression agrees with the source definition of S.",
+      "definitions": "Eq. (3) and Appendix (A.3)/(A.1) give the displayed ratio.",
+      "dependencies": "The target uses Mathlib real square roots, finite sums and IsGLB. The adapter imports the pinned TrureTuring result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. Independent Lean 4.35.0 compilation established definitional equality and the axioms propext, Classical.choice and Quot.sound.",
+      "hypotheses": "Strict coordinatewise positivity makes R₁ positive, so both denominators in the skewness formula are nonzero.",
+      "nonvacuity": "The N=2 vector of two unit rates is admissible. With α=(9−√17)/16 and N=m+2, the positive vectors with exceptional rate 1/α and m+1 rates (m+1)/(1−α) give actual differences tending to C.",
+      "quantifiers": "S is evaluated on each admissible k.",
+      "scope_and_credit": "This registration covers the exact lower endpoint of the winding-current S−K in the finite unidirectional inverse-rate model. The opposite endpoint, the fixed-size optimizer and the extension to bidirectional networks are separate assertions. Krzysztof Ptaszyński (2022) computed the asymptotic endpoint within the one-exceptional-rate family and stated the numerical extremal-topology conjecture. The fixed TrureTuring result proves the two clauses for all finite positive vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=2 is the two-stage inverse-rate model with a marked winding crossing. The domain begins at two and requires strictly positive rates. The endpoint is a global infimum across unbounded finite sizes. Attainment at a finite size is outside the assertion.",
+      "clause": "scaled-winding-current-kurtosis",
+      "conclusion": "The Lean expression agrees with the source definition of K.",
+      "definitions": "Eq. (4) and Appendix (A.4)/(A.2) give the displayed ratio.",
+      "dependencies": "The target uses Mathlib real square roots, finite sums and IsGLB. The adapter imports the pinned TrureTuring result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. Independent Lean 4.35.0 compilation established definitional equality and the axioms propext, Classical.choice and Quot.sound.",
+      "hypotheses": "Strict coordinatewise positivity makes R₁ and R₂ positive, so all denominators in the kurtosis formula are nonzero.",
+      "nonvacuity": "The N=2 vector of two unit rates is admissible. With α=(9−√17)/16 and N=m+2, the positive vectors with exceptional rate 1/α and m+1 rates (m+1)/(1−α) give actual differences tending to C.",
+      "quantifiers": "K is evaluated on the same k as S.",
+      "scope_and_credit": "This registration covers the exact lower endpoint of the winding-current S−K in the finite unidirectional inverse-rate model. The opposite endpoint, the fixed-size optimizer and the extension to bidirectional networks are separate assertions. Krzysztof Ptaszyński (2022) computed the asymptotic endpoint within the one-exceptional-rate family and stated the numerical extremal-topology conjecture. The fixed TrureTuring result proves the two clauses for all finite positive vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=2 is the two-stage inverse-rate model with a marked winding crossing. The domain begins at two and requires strictly positive rates. The endpoint is a global infimum across unbounded finite sizes. Attainment at a finite size is outside the assertion.",
+      "clause": "exact-lower-endpoint",
+      "conclusion": "Eq. (78) gives this exact lower endpoint, consistent with the direction in Fig. 6.",
+      "definitions": "Substituting a=A/N in the source family gives limiting difference 6A(1−A)/(1+A)^4.",
+      "dependencies": "The target uses Mathlib real square roots, finite sums and IsGLB. The adapter imports the pinned TrureTuring result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. Independent Lean 4.35.0 compilation established definitional equality and the axioms propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The source evaluates this limit at A=(5+√17)/4 after numerically inferring an extremal family.",
+      "nonvacuity": "The N=2 vector of two unit rates is admissible. With α=(9−√17)/16 and N=m+2, the positive vectors with exceptional rate 1/α and m+1 rates (m+1)/(1−α) give actual differences tending to C.",
+      "quantifiers": "C is fixed across all sizes and rates.",
+      "scope_and_credit": "This registration covers the exact lower endpoint of the winding-current S−K in the finite unidirectional inverse-rate model. The opposite endpoint, the fixed-size optimizer and the extension to bidirectional networks are separate assertions. Krzysztof Ptaszyński (2022) computed the asymptotic endpoint within the one-exceptional-rate family and stated the numerical extremal-topology conjecture. The fixed TrureTuring result proves the two clauses for all finite positive vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=2 is the two-stage inverse-rate model with a marked winding crossing. The domain begins at two and requires strictly positive rates. The endpoint is a global infimum across unbounded finite sizes. Attainment at a finite size is outside the assertion.",
+      "clause": "universal-lower-inequality",
+      "conclusion": "Every such difference is bounded below by C.",
+      "definitions": "The difference is S−K as displayed in Eq. (78). Eq. (23) labels the same rounded endpoints K−S.",
+      "dependencies": "The target uses Mathlib real square roots, finite sums and IsGLB. The adapter imports the pinned TrureTuring result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. Independent Lean 4.35.0 compilation established definitional equality and the axioms propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The individual vector satisfies the stated domain.",
+      "nonvacuity": "The N=2 vector of two unit rates is admissible. With α=(9−√17)/16 and N=m+2, the positive vectors with exceptional rate 1/α and m+1 rates (m+1)/(1−α) give actual differences tending to C.",
+      "quantifiers": "All natural sizes N ≥ 2 and every real vector indexed by Fin N with strictly positive entries. Repeated entries retain their multiplicity.",
+      "scope_and_credit": "This registration covers the exact lower endpoint of the winding-current S−K in the finite unidirectional inverse-rate model. The opposite endpoint, the fixed-size optimizer and the extension to bidirectional networks are separate assertions. Krzysztof Ptaszyński (2022) computed the asymptotic endpoint within the one-exceptional-rate family and stated the numerical extremal-topology conjecture. The fixed TrureTuring result proves the two clauses for all finite positive vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=2 is the two-stage inverse-rate model with a marked winding crossing. The domain begins at two and requires strictly positive rates. The endpoint is a global infimum across unbounded finite sizes. Attainment at a finite size is outside the assertion.",
+      "clause": "greatest-lower-bound-of-actual-values",
+      "conclusion": "The endpoint is sharp across finite sizes. A sequence of actual values tends to C, as required by the source asymptotics.",
+      "definitions": "IsGLB pairs the lower-bound condition with maximality among all lower bounds.",
+      "dependencies": "The target uses Mathlib real square roots, finite sums and IsGLB. The adapter imports the pinned TrureTuring result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. Independent Lean 4.35.0 compilation established definitional equality and the axioms propext, Classical.choice and Quot.sound.",
+      "hypotheses": "The realized value set is nonempty and uses the same admissibility conditions as the first clause.",
+      "nonvacuity": "The N=2 vector of two unit rates is admissible. With α=(9−√17)/16 and N=m+2, the positive vectors with exceptional rate 1/α and m+1 rates (m+1)/(1−α) give actual differences tending to C.",
+      "quantifiers": "Each value arises from some finite N ≥ 2 and one positive vector k. Each ε>0 permits its own witness vector.",
+      "scope_and_credit": "This registration covers the exact lower endpoint of the winding-current S−K in the finite unidirectional inverse-rate model. The opposite endpoint, the fixed-size optimizer and the extension to bidirectional networks are separate assertions. Krzysztof Ptaszyński (2022) computed the asymptotic endpoint within the one-exceptional-rate family and stated the numerical extremal-topology conjecture. The fixed TrureTuring result proves the two clauses for all finite positive vectors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "22462c8c773f50724b12124f591ffbde5e195b10bf1a401aaad7fc3a7cbb1fe4",
+  "repository": "lean4human/L4H-20261208-072304-6170-PtaszynskiUnidirectionalSkewnessMinusKurtosisLowerBound",
+  "reviewer_operation": "site-review-bZCLrcJVAU4vn5KNIRmtUXQRBsZYj7rkgc4PjLANSr4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Every assertion of the frozen lower-branch manuscript is anchored, including the rate domain, the three definitions, the exact radical, the universal inequality and the infimum over actual positive-rate differences. Equation (78) and Fig. 6 fix S−K. The Appendix identifies the source’s numerical topology premise and its analytic calculation within the proposed family. Both languages describe sharpness as the infimum across all finite sizes. The fixed upstream result proves the entire Lean conjunction.",
+  "source_digest": "943ddb4dc275369c4af6aaf3b13c322ef3ec0f692f6f7e60ddc1dd5193e7ec10",
+  "target_id": "proposition"
+}

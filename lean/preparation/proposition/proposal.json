@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 2$ be the size of a finite unidirectional cycle with strictly positive forward rates $k=(k_1,\\ldots,k_N)$.",
+      "id": "positive-forward-rates",
+      "lean_fragment": "(∀ n : ℕ, 2 ≤ n → ∀ k : Fin n → ℝ, (∀ i, 0 < k i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_j(k)=\\sum_{i=1}^{N} k_i^{-j}",
+      "id": "inverse-rate-sums",
+      "lean_fragment": "∑ i, (k i)⁻¹ ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3}",
+      "id": "scaled-winding-current-skewness",
+      "lean_fragment": "3 * R 2 ^ 2 / R 1 ^ 4 - 2 * R 3 / R 1 ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}+\\frac{6R_4(k)}{R_1(k)^2R_2(k)}.",
+      "id": "scaled-winding-current-kurtosis",
+      "lean_fragment": "15 * R 2 ^ 2 / R 1 ^ 4 - 20 * R 3 / R 1 ^ 3 + 6 * R 4 / (R 1 ^ 2 * R 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C=\\frac{3(107-51\\sqrt{17})}{2048}",
+      "id": "exact-lower-endpoint",
+      "lean_fragment": "3 * (107 - 51 * Real.sqrt 17) / 2048",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C\\le S(k)-K(k).",
+      "id": "universal-lower-inequality",
+      "lean_fragment": "C ≤ PtaszynskiDifferenceLower.skewness k - PtaszynskiDifferenceLower.kurtosis k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show also that $C$ is the infimum of all values $S(k)-K(k)$ realized by these vectors across all finite cycle sizes.",
+      "id": "greatest-lower-bound-of-actual-values",
+      "lean_fragment": "IsGLB {s : ℝ | ∃ n : ℕ, 2 ≤ n ∧ ∃ k : Fin n → ℝ, (∀ i, 0 < k i) ∧\n    s = PtaszynskiDifferenceLower.skewness k - PtaszynskiDifferenceLower.kurtosis k} C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2696b237021d9639647c309f1d375ffbe32c984e",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for the universal inequality and the infimum of actual values. The fixed upstream theorem provides both, using a sequence of finite positive rate vectors for sharpness.",
+      "credit": "Krzysztof Ptaszyński (2022) computed the asymptotic endpoint within the one-exceptional-rate family and stated the numerical extremal-topology conjecture. The fixed TrureTuring result proves the two clauses for all finite positive vectors.",
+      "motivation": "Identify the optimal lower bound on the difference between two scaled winding-current cumulant ratios in all finite unidirectional cycles.",
+      "statement": "Let $N\\ge 2$ be the size of a finite unidirectional cycle with strictly positive forward rates $k=(k_1,\\ldots,k_N)$. In the notation of the paper, $S$ is the ratio of the third to the first scaled winding-current cumulant and $K$ is the ratio of the fourth to the second. Define them from the reciprocal rate sums by\n\n$$\nR_j(k)=\\sum_{i=1}^{N} k_i^{-j},\\qquad\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3},\\qquad\nK(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}+\\frac{6R_4(k)}{R_1(k)^2R_2(k)}.\n$$\n\nShow that every such rate vector satisfies\n\n$$\nC=\\frac{3(107-51\\sqrt{17})}{2048},\\qquad C\\le S(k)-K(k).\n$$\n\nShow also that $C$ is the infimum of all values $S(k)-K(k)$ realized by these vectors across all finite cycle sizes. Equivalently, for every $\\varepsilon>0$, some such finite cycle and rate vector satisfy $C\\le S(k)-K(k)<C+\\varepsilon$.",
+      "title": "Ptaszyński’s sharp lower bound on skewness minus kurtosis in a unidirectional cycle"
+    },
+    "zh": {
+      "contribution": "题面同时要求全域不等式及实际差值集合的下确界。固定上游定理证明两项，并用递增有限阶的正速率向量逼近端点。",
+      "credit": "Krzysztof Ptaszyński 于 2022 年在单例外速率族内求出渐近端点，并陈述了数值支持的极值拓扑猜想。固定版本的 TrureTuring 定理证明任意有限正速率向量上的下界和跨阶尖锐性。",
+      "motivation": "确定所有有限单向循环中，两个绕行电流标度累积量比值之差的最佳统一下界。",
+      "statement": "设单向循环的有限大小为 $N\\ge 2$，顺向速率向量为 $k=(k_1,\\ldots,k_N)$，每个速率均严格为正。沿用原文记号，$S$ 是绕行电流的三阶与一阶标度累积量之比，$K$ 是四阶与二阶标度累积量之比。由倒数速率幂和定义\n\n$$\nR_j(k)=\\sum_{i=1}^{N} k_i^{-j},\\qquad\nS(k)=\\frac{3R_2(k)^2}{R_1(k)^4}-\\frac{2R_3(k)}{R_1(k)^3},\\qquad\nK(k)=\\frac{15R_2(k)^2}{R_1(k)^4}-\\frac{20R_3(k)}{R_1(k)^3}+\\frac{6R_4(k)}{R_1(k)^2R_2(k)}.\n$$\n\n证明每个这样的速率向量都满足\n\n$$\nC=\\frac{3(107-51\\sqrt{17})}{2048},\\qquad C\\le S(k)-K(k).\n$$\n\n再证明 $C$ 是所有有限循环大小及其正速率向量所实现的差值 $S(k)-K(k)$ 的下确界。等价地，对任意 $\\varepsilon>0$，都存在这样的有限循环及速率向量，使 $C\\le S(k)-K(k)<C+\\varepsilon$。",
+      "title": "Ptaszyński 单向循环偏度减峰度的尖锐下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-072304-6170-PtaszynskiUnidirectionalSkewnessMinusKurtosisLowerBound",
+  "review_scope": {
+    "boundary_cases": "N=2 is the two-stage inverse-rate model with a marked winding crossing. The domain begins at two and requires strictly positive rates. The endpoint is a global infimum across unbounded finite sizes. Attainment at a finite size is outside the assertion.",
+    "correspondence": {
+      "conclusion": "Equation (78), lower branch, and Fig. 6 give the orientation S−K and the exact endpoint C = 3(107−51√17)/2048. The target requires C ≤ S(k)−K(k) and the greatest lower bound over all realized differences.",
+      "correspondence": "The frozen manuscript and the published bilingual text agree with the target expressions, domain, inequality and realized-set infimum. Equivalence to the fixed upstream claim was checked by Lean rfl.",
+      "definitions": "Eqs. (3)–(4) define C₃/C₁ and C₄/C₂. Appendix Eqs. (A.1)–(A.10) give the frozen expressions by substituting waiting-time cumulants R₁, R₂, 2R₃, 6R₄ and taking the two ratios.",
+      "hypotheses": "All natural sizes N ≥ 2 and every real vector indexed by Fin N with strictly positive entries. Repeated entries retain their multiplicity.",
+      "reviewer": "site-review-bZCLrcJVAU4vn5KNIRmtUXQRBsZYj7rkgc4PjLANSr4",
+      "scope": "This registration covers the exact lower endpoint of the winding-current S−K in the finite unidirectional inverse-rate model. The opposite endpoint, the fixed-size optimizer and the extension to bidirectional networks are separate assertions.",
+      "source_statement": "arXiv:2204.08421v4 § III E 1 p. 8, Eq. (78), lower branch, and Fig. 6. Eqs. (3)–(4), (75) and Appendix (A.1)–(A.16) identify the model, ratios and asymptotic behavior."
+    },
+    "dependencies": "The target uses Mathlib real square roots, finite sums and IsGLB. The adapter imports the pinned TrureTuring result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8. Independent Lean 4.35.0 compilation established definitional equality and the axioms propext, Classical.choice and Quot.sound.",
+    "domains": "All natural sizes N ≥ 2 and every real vector indexed by Fin N with strictly positive entries. Repeated entries retain their multiplicity.",
+    "nonvacuity": "The N=2 vector of two unit rates is admissible. With α=(9−√17)/16 and N=m+2, the positive vectors with exceptional rate 1/α and m+1 rates (m+1)/(1−α) give actual differences tending to C.",
+    "preparer": "site-publication-2696b237021d9639647c309f1d375ffbe32c984e",
+    "reviewer": "site-review-bZCLrcJVAU4vn5KNIRmtUXQRBsZYj7rkgc4PjLANSr4",
+    "source_sha256": "943ddb4dc275369c4af6aaf3b13c322ef3ec0f692f6f7e60ddc1dd5193e7ec10",
+    "target_digest": "29f35c6d8ca9d5720c27af12adebc0c1605dd7ed5e4db8d59c895c7975053011"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Krzysztof Ptaszyński"
+    ],
+    "locator": "arXiv:2204.08421v4, § III E 1, p. 8, Eq. (78), lower branch, and Fig. 6. See Eqs. (3)–(4) and Appendix Eqs. (A.1)–(A.14) for the cumulant ratios and the exceptional-rate family.",
+    "path": "README.md",
+    "prior_credit": "Krzysztof Ptaszyński derived the exact endpoint and its asymptotic parameter within the one-exceptional-rate family. The inference that this topology yields the extrema is numerically conjectured in the paper. The pinned TrureTuring result proves the full lower-bound and greatest-lower-bound claim for arbitrary strictly positive finite rate vectors, with an explicit sequence of such vectors of increasing size.",
+    "revision": "2696b237021d9639647c309f1d375ffbe32c984e",
+    "sha256": "943ddb4dc275369c4af6aaf3b13c322ef3ec0f692f6f7e60ddc1dd5193e7ec10"
+  },
+  "source_digest": "943ddb4dc275369c4af6aaf3b13c322ef3ec0f692f6f7e60ddc1dd5193e7ec10",
+  "sources": {
+    "README.md": {
+      "sha256": "943ddb4dc275369c4af6aaf3b13c322ef3ec0f692f6f7e60ddc1dd5193e7ec10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Real.Sqrt\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Order.Bounds.Basic\n\nopen scoped BigOperators\n\n/-- The power sum of the reciprocal forward rates of the cycle. -/\nnoncomputable def PtaszynskiDifferenceLower.inverseRateSum {n : ℕ}\n    (k : Fin n → ℝ) (j : ℕ) : ℝ :=\n  ∑ i, (k i)⁻¹ ^ j\n\n/-- The ratio of the third to the first scaled winding-current cumulant. -/\nnoncomputable def PtaszynskiDifferenceLower.skewness {n : ℕ} (k : Fin n → ℝ) : ℝ :=\n  let R := PtaszynskiDifferenceLower.inverseRateSum k\n  3 * R 2 ^ 2 / R 1 ^ 4 - 2 * R 3 / R 1 ^ 3\n\n/-- The ratio of the fourth to the second scaled winding-current cumulant. -/\nnoncomputable def PtaszynskiDifferenceLower.kurtosis {n : ℕ} (k : Fin n → ℝ) : ℝ :=\n  let R := PtaszynskiDifferenceLower.inverseRateSum k\n  15 * R 2 ^ 2 / R 1 ^ 4 - 20 * R 3 / R 1 ^ 3 + 6 * R 4 / (R 1 ^ 2 * R 2)\n\n/-- The lower endpoint from Eq. (78). -/\nnoncomputable def PtaszynskiDifferenceLower.bound : ℝ :=\n  3 * (107 - 51 * Real.sqrt 17) / 2048\n\n/-- The universal lower inequality and its sharpness over all finite cycle sizes. -/\ndef wishpool_target_prop : Prop :=\n  let C := PtaszynskiDifferenceLower.bound\n  (∀ n : ℕ, 2 ≤ n → ∀ k : Fin n → ℝ, (∀ i, 0 < k i) →\n    C ≤ PtaszynskiDifferenceLower.skewness k - PtaszynskiDifferenceLower.kurtosis k) ∧\n  IsGLB {s : ℝ | ∃ n : ℕ, 2 ≤ n ∧ ∃ k : Fin n → ℝ, (∀ i, 0 < k i) ∧\n    s = PtaszynskiDifferenceLower.skewness k - PtaszynskiDifferenceLower.kurtosis k} C\n",
+    "state": "preparing",
+    "target_digest": "29f35c6d8ca9d5720c27af12adebc0c1605dd7ed5e4db8d59c895c7975053011"
+  },
+  "target_id": "proposition"
+}
